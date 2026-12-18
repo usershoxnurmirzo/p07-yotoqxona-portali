@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P07 · Universitet yotoqxonasiga joylashish portali</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f7fb;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #0f4c81;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 76, 129, 0.22);
+    }
+    .toast-enter {
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#0f4c81] text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+          P07
+        </div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base leading-tight">
+            Universitet yotoqxonasiga joylashish portali
+          </div>
+          <div class="text-xs text-slate-500">
+            1-sonli Talabalar turar joyi · 187 ta xona · DIK1305
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5" aria-label="Asosiy ekranlar">
+        <button id="nav-home" type="button" class="nav-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-slate-700 hover:bg-slate-100">
+          Bosh sahifa
+        </button>
+        <button id="nav-apply" type="button" class="nav-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-slate-700 hover:bg-slate-100">
+          Ariza topshirish
+        </button>
+        <button id="nav-cabinet" type="button" class="nav-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-slate-700 hover:bg-slate-100">
+          Talaba kabineti
+        </button>
+        <button id="nav-staff" type="button" class="nav-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <span>Xodim paneli</span>
+          <span id="nav-staff-lock" class="text-[11px] opacity-80" title="Autentifikatsiya talab qilinadi">🔒</span>
+          <span id="nav-staff-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white font-bold">1</span>
+        </button>
+        <button id="btn-reset-demo" type="button" class="ml-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-300 text-slate-600 hover:bg-slate-100 transition" title="Boshlang'ich holatga qaytarish">
+          Qayta tiklash
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Minimal Scenario Stepper -->
+  <div class="bg-sky-50/80 border-b border-sky-200/80">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5" id="scenario-stepper"></div>
+      <span class="px-2.5 py-0.5 rounded-lg bg-white border border-sky-200 text-sky-900 font-semibold" id="live-capacity-pill">
+        Bo‘sh xonalar: 7 / 187
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- SCREEN 1: MINIMAL HOME -->
+    <section id="screen-home" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#0f4c81] border border-blue-200">
+              2026–2027 o‘quv yili · Qabul ochiq
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight tracking-tight">
+              Talabalar turar joyiga onlayn ariza va xona taqsimoti
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Hujjatlaringizni onlayn yuboring va arizangiz holatini kabinetda kuzating. Kamchilik bo‘lsa izoh asosida tuzatib qayta topshirish, tasdiqlanganda esa bo‘sh o‘ringa order olish mumkin.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="home-cta-apply" type="button" class="px-5 py-2.5 rounded-xl bg-[#0f4c81] hover:bg-[#0c3d68] text-white font-semibold text-sm shadow-sm transition">
+                Ariza topshirish
+              </button>
+              <button id="home-cta-cabinet" type="button" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm transition">
+                Talaba kabineti
+              </button>
+              <button id="home-cta-staff" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+                Xodim paneli
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3" id="home-stats-card"></div>
+        </div>
+      </div>
+
+      <!-- 3 Compact Process Steps -->
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <div class="text-xs font-bold text-[#0f4c81] uppercase tracking-wider mb-1">01 · Ariza</div>
+          <div class="font-semibold text-slate-900 mb-1">Hujjatlarni yuborish</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Talaba shaxsiy ma’lumotlari va 3 ta hujjatni (pasport, 086-shakl, ma’lumotnoma) biriktiradi.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <div class="text-xs font-bold text-[#0f4c81] uppercase tracking-wider mb-1">02 · Tekshiruv</div>
+          <div class="font-semibold text-slate-900 mb-1">Qabul yoki izohli qaytarish</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Xodim login orqali kirib tekshiradi. Kamchilik bo‘lsa izoh yozadi; talaba tuzatib qayta yuboradi.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <div class="text-xs font-bold text-[#0f4c81] uppercase tracking-wider mb-1">03 · Joylashish</div>
+          <div class="font-semibold text-slate-900 mb-1">Maxfiy bandlik nazorati</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Xonalarda faqat bandlik holati ko‘rinadi, yashovchilar shaxsi sir saqlanadi. Xona to‘lganda boshqa xona taklif qilinadi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: APPLICATION FORM -->
+    <section id="screen-apply" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Yotoqxonaga ariza topshirish</h2>
+            <p class="text-xs text-slate-500 mt-0.5">1-sonli Talabalar turar joyi · Barcha maydonlarni to‘ldiring</p>
+          </div>
+          <button id="btn-fill-sample" type="button" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-medium transition">
+            Namuna ma’lumot kiritish
+          </button>
+        </div>
+
+        <form id="apply-form" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inp-fullname" class="block text-xs font-medium text-slate-700 mb-1">F.I.Sh.</label>
+              <input id="inp-fullname" type="text" required placeholder="Masalan: Xolmatov Sardor" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f4c81]" />
+            </div>
+            <div>
+              <label for="inp-student-id" class="block text-xs font-medium text-slate-700 mb-1">Talaba ID / Telefon</label>
+              <input id="inp-student-id" type="text" required placeholder="+998 90 123 45 67" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f4c81]" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inp-faculty" class="block text-xs font-medium text-slate-700 mb-1">Fakultet va kurs</label>
+              <select id="inp-faculty" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f4c81]">
+                <option value="Dasturiy injiniring · 1-kurs">Dasturiy injiniring · 1-kurs</option>
+                <option value="Kiberxavfsizlik · 2-kurs">Kiberxavfsizlik · 2-kurs</option>
+                <option value="Sun’iy intellekt · 1-kurs">Sun’iy intellekt · 1-kurs</option>
+              </select>
+            </div>
+            <div>
+              <label for="inp-room-pref" class="block text-xs font-medium text-slate-700 mb-1">Xona turi</label>
+              <select id="inp-room-pref" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f4c81]">
+                <option value="4 o‘rinli xona">4 o‘rinli xona</option>
+                <option value="3 o‘rinli xona">3 o‘rinli xona</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Document Checklist -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-slate-800">Hujjatlar ilovasi</div>
+                <div class="text-[11px] text-slate-500" id="doc-progress-text">2 / 3 ta hujjat biriktirilgan</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button id="btn-preset-incomplete" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-medium hover:bg-rose-100">Kamchilikli</button>
+                <button id="btn-preset-complete" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium hover:bg-emerald-100">To‘liq paket</button>
+              </div>
+            </div>
+
+            <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+              <div id="doc-progress-bar" class="h-full bg-[#0f4c81] transition-all duration-300" style="width: 66%"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-2.5 pt-1">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#0f4c81] transition">
+                <input id="doc-passport" type="checkbox" checked class="doc-check accent-[#0f4c81] w-4 h-4" />
+                <div class="text-xs">
+                  <div class="font-semibold text-slate-800">Pasport.pdf</div>
+                  <div class="text-[11px] text-slate-500">Shaxsiy hujjat</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#0f4c81] transition">
+                <input id="doc-medical" type="checkbox" class="doc-check accent-[#0f4c81] w-4 h-4" />
+                <div class="text-xs">
+                  <div class="font-semibold text-slate-800">086-shakl.pdf</div>
+                  <div class="text-[11px] text-slate-500">Tibbiy ma’lumotnoma</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-[#0f4c81] transition">
+                <input id="doc-residence" type="checkbox" checked class="doc-check accent-[#0f4c81] w-4 h-4" />
+                <div class="text-xs">
+                  <div class="font-semibold text-slate-800">Ma’lumotnoma.pdf</div>
+                  <div class="text-[11px] text-slate-500">Yashash joyidan</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button id="btn-cancel-apply" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
+              Bekor qilish
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0f4c81] hover:bg-[#0c3d68] text-white text-sm font-semibold shadow-sm transition">
+              Arizani yuborish
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: STUDENT CABINET -->
+    <section id="screen-cabinet" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Talaba shaxsiy kabineti</h2>
+          <p class="text-xs text-slate-500">Ariza holati, jarayon tarixi, xodim izohi va biriktirilgan xona orderi</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="cabinet-student-select" class="text-xs text-slate-600 font-medium">Talabani tanlash:</label>
+          <select id="cabinet-student-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-medium"></select>
+        </div>
+      </div>
+
+      <div id="cabinet-content" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"></div>
+    </section>
+
+    <!-- SCREEN 4: STAFF LOGIN + PANEL -->
+    <section id="screen-staff" class="hidden space-y-6">
+
+      <!-- Staff Login Gate -->
+      <div id="staff-login-card" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="text-center space-y-1">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#0f4c81] border border-blue-200 flex items-center justify-center mx-auto font-bold text-base">
+            🔒
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 pt-1">Mas’ul xodim kirishi</h2>
+          <p class="text-xs text-slate-500">Arizalar va xonalarni boshqarish uchun tizimga kiring</p>
+        </div>
+
+        <form id="staff-login-form" class="space-y-4">
+          <div>
+            <label for="login-username" class="block text-xs font-medium text-slate-700 mb-1">Username</label>
+            <input id="login-username" type="text" required autocomplete="username" placeholder="Username kiriting" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f4c81]" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-medium text-slate-700 mb-1">Parol</label>
+            <div class="relative">
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Parolni kiriting" class="w-full px-3 py-2 pr-16 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f4c81]" />
+              <button id="btn-toggle-pass" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 hover:text-slate-800">
+                Ko‘rsatish
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
+            Username yoki parol noto‘g‘ri. Qayta urinib ko‘ring.
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0f4c81] hover:bg-[#0c3d68] text-white text-sm font-semibold shadow-sm transition">
+            Kirish
+          </button>
+        </form>
+
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-slate-600">
+            <div><span class="font-semibold text-slate-800">Demo login:</span> <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">Admindometry</code></div>
+            <div class="mt-0.5"><span class="font-semibold text-slate-800">Parol:</span> <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">1234554321</code></div>
+          </div>
+          <button id="btn-autofill-login" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-semibold transition">
+            Avto-to‘ldirish
+          </button>
+        </div>
+      </div>
+
+      <!-- Authenticated Staff Workspace -->
+      <div id="staff-workspace" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Mas’ul xodim boshqaruv paneli</h2>
+            <p class="text-xs text-slate-500">Foydalanuvchi: <span class="font-semibold text-slate-700">Admindometry</span> · 187 ta xona bandligi nazorati (yashovchilar maxfiy)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="staff-summary-badges" class="flex flex-wrap gap-2 text-xs"></div>
+            <button id="btn-staff-logout" type="button" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+              Chiqish
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- Applications List -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 class="font-bold text-slate-900">Kelib tushgan arizalar</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="staff-search" type="search" placeholder="Ism yoki ID qidirish..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0f4c81]" />
+                  <select id="staff-filter-status" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
+                    <option value="ALL">Barcha holatlar</option>
+                    <option value="PENDING">Ko‘rib chiqilmoqda</option>
+                    <option value="REVISION">Qaytarilgan (kamchilik)</option>
+                    <option value="APPROVED">Tasdiqlangan</option>
+                  </select>
+                </div>
+              </div>
+              <div id="staff-apps-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Rooms Capacity Panel (187 rooms, anonymous occupancy) -->
+          <div class="space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-900">Xonalar bandligi (187 ta)</h3>
+                  <p class="text-[11px] text-slate-500">Yashovchilar shaxsi sir saqlanadi</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <select id="staff-room-status-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-medium">
+                  <option value="AVAILABLE">Bo‘sh xonalar</option>
+                  <option value="FULL">Band xonalar</option>
+                  <option value="ALL">Barchasi (187)</option>
+                </select>
+                <select id="staff-floor-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                  <option value="ALL">Barcha qavat</option>
+                  <option value="1">1-qavat</option>
+                  <option value="2">2-qavat</option>
+                  <option value="3">3-qavat</option>
+                  <option value="4">4-qavat</option>
+                  <option value="5">5-qavat</option>
+                </select>
+              </div>
+
+              <div id="staff-rooms-meta" class="text-[11px] text-slate-500"></div>
+              <div id="staff-rooms-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Modal: Reject / Return with Comment -->
+  <div id="modal-reject" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900">Arizani izoh bilan qaytarish</h3>
+        <button id="modal-reject-close" type="button" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600" id="modal-reject-student"></p>
+      <div class="space-y-2">
+        <label for="reject-preset" class="block text-xs font-medium text-slate-700">Sababni tanlang yoki tahrirlang</label>
+        <select id="reject-preset" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+          <option value="086-tibbiy ma’lumotnoma ilova qilinmagan. Iltimos, hujjatni yuklab qayta yuboring.">086-tibbiy ma’lumotnoma ilova qilinmagan</option>
+          <option value="Pasport nusxasi sifatsiz (o‘qib bo‘lmaydi). Aniq skanerni qayta yuklang.">Pasport nusxasi sifatsiz</option>
+          <option value="Yashash joyidan ma’lumotnoma muddati o‘tgan. Yangi ma’lumotnoma biriktiring.">Ma’lumotnoma muddati o‘tgan</option>
+        </select>
+        <textarea id="reject-reason" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modal-reject-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">Bekor qilish</button>
+        <button id="modal-reject-confirm" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Qaytarishni tasdiqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Assign Room -->
+  <div id="modal-assign" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900">Xona va bo‘sh o‘rin biriktirish</h3>
+        <button id="modal-assign-close" type="button" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600" id="modal-assign-student"></p>
+      <div class="space-y-2">
+        <label for="assign-room-select" class="block text-xs font-medium text-slate-700">Tizim tavsiya etgan bo‘sh xonalar</label>
+        <select id="assign-room-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+        <p id="assign-room-hint" class="text-xs text-emerald-800 bg-emerald-50 p-3 rounded-xl border border-emerald-200"></p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modal-assign-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">Bekor qilish</button>
+        <button id="modal-assign-confirm" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Xonani biriktirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
+
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>DIK1305 · P07 Universitet yotoqxonasiga joylashish portali</span>
+      <span>Ikromxonov Shoxnurmirzo · SWE 25 102 A</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'p07_dorm_prototype_v4';
+      const STAFF_CREDS = { username: 'Admindometry', password: '1234554321' };
+
+      // 187 ta xona (5 qavat): 180 tasi to'liq band, 7 tasida bo'sh o'rinlar bor
+      function buildDefaultRooms() {
+        const floorCounts = [38, 38, 37, 37, 37]; // jami = 187 ta xona
+        const availableOverrides = {
+          '101': { capacity: 4, occupied: 3 }, // oxirgi 1 bo'sh o'rin (demo uchun)
+          '102': { capacity: 4, occupied: 2 },
+          '103': { capacity: 4, occupied: 1 },
+          '201': { capacity: 3, occupied: 1 },
+          '301': { capacity: 4, occupied: 2 },
+          '401': { capacity: 4, occupied: 0 },
+          '501': { capacity: 3, occupied: 2 }
+        };
+
+        const rooms = [];
+        for (let f = 1; f <= 5; f++) {
+          const count = floorCounts[f - 1];
+          for (let i = 1; i <= count; i++) {
+            const code = String(f * 100 + i);
+            const ov = availableOverrides[code];
+            const cap = ov ? ov.capacity : (i % 5 === 0 ? 3 : 4);
+            const occ = ov ? ov.occupied : cap; // qolgan 180 tasi 100% band
+            rooms.push({
+              id: 'R' + code,
+              number: code + '-xona',
+              floor: f,
+              capacity: cap,
+              occupied: occ,
+              type: cap + ' o‘rinli xona'
+            });
+          }
+        }
+        return rooms;
+      }
+
+      function createDefaultState() {
+        return {
+          activeScreen: 'home',
+          isStaffLoggedIn: false,
+          selectedCabinetAppId: 'APP-101',
+          staffFilter: 'ALL',
+          staffSearch: '',
+          floorFilter: 'ALL',
+          roomStatusFilter: 'AVAILABLE',
+          rooms: buildDefaultRooms(),
+          applications: [
+            {
+              id: 'APP-101',
+              fullName: 'Karimov Azizbek',
+              studentId: '+998 90 451 22 10',
+              faculty: 'Dasturiy injiniring · 1-kurs',
+              roomPref: '4 o‘rinli xona',
+              docs: { passport: true, medical: false, residence: true },
+              status: 'REVISION',
+              comment: '086-tibbiy ma’lumotnoma ilova qilinmagan. Iltimos, hujjatni yuklab qayta yuboring.',
+              assignedRoomId: null,
+              assignedBed: null,
+              updatedAt: 'Bugun, 10:15',
+              history: [
+                { time: '10:02', text: 'Ariza yuborildi (Pasport.pdf, Ma’lumotnoma.pdf)' },
+                { time: '10:15', text: 'Xodim izoh bilan qaytardi: 086-tibbiy ma’lumotnoma yetishmayapti' }
+              ]
+            },
+            {
+              id: 'APP-102',
+              fullName: 'Tursunova Madina',
+              studentId: '+998 91 778 09 34',
+              faculty: 'Kiberxavfsizlik · 2-kurs',
+              roomPref: '4 o‘rinli xona',
+              docs: { passport: true, medical: true, residence: true },
+              status: 'PENDING',
+              comment: '',
+              assignedRoomId: null,
+              assignedBed: null,
+              updatedAt: 'Bugun, 11:05',
+              history: [
+                { time: '11:05', text: 'To‘liq hujjatlar bilan ariza yuborildi' }
+              ]
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let modalTargetAppId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.rooms) && parsed.rooms.length === 187 && Array.isArray(parsed.applications)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return createDefaultState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function nowTime() {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-rose-600 text-white'
+          : type === 'warning'
+            ? 'bg-amber-600 text-white'
+            : 'bg-slate-900 text-white';
+        toast.className = 'toast-enter px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium ' + colors;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.remove();
+        }, 3500);
+      }
+
+      function getRoomById(id) {
+        return state.rooms.find(r => r.id === id) || null;
+      }
+
+      function getAvailableRooms() {
+        return state.rooms.filter(r => r.occupied < r.capacity);
+      }
+
+      function getTotalStats() {
+        const totalCap = state.rooms.reduce((s, r) => s + r.capacity, 0);
+        const totalOcc = state.rooms.reduce((s, r) => s + r.occupied, 0);
+        const fullRooms = state.rooms.filter(r => r.occupied >= r.capacity).length;
+        const availRooms = state.rooms.length - fullRooms;
+        return {
+          totalRooms: state.rooms.length,
+          fullRooms,
+          availRooms,
+          totalCap,
+          totalOcc,
+          free: totalCap - totalOcc
+        };
+      }
+
+      function formatDocsLabel(docs) {
+        const list = [];
+        if (docs.passport) list.push('Pasport');
+        if (docs.medical) list.push('086-shakl');
+        if (docs.residence) list.push('Yashash ma’lumotnomasi');
+        if (list.length === 0) return 'Hujjat biriktirilmagan';
+        const suffix = (docs.passport && docs.medical && docs.residence) ? ' (To‘liq)' : ' (Kamchilik bor)';
+        return list.join(' + ') + suffix;
+      }
+
+      function switchScreen(screen) {
+        state.activeScreen = screen;
+        saveState();
+        renderAll();
+      }
+
+      function statusBadge(status) {
+        if (status === 'APPROVED') {
+          return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Tasdiqlandi · Xona biriktirildi</span>';
+        }
+        if (status === 'REVISION') {
+          return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Qaytarildi · Tuzatish kerak</span>';
+        }
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Ko‘rib chiqilmoqda</span>';
+      }
+
+      // Yashovchilar shaxsi sir saqlanadi: faqat "Band" yoki "Bo'sh" holati ko'rsatiladi
+      function renderBedsHtml(room) {
+        const beds = [];
+        for (let i = 0; i < room.capacity; i++) {
+          if (i < room.occupied) {
+            beds.push(`
+              <div class="px-2 py-1 rounded-lg bg-[#0f4c81] text-white text-[11px] font-medium flex items-center justify-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
+                <span>Band (${i + 1})</span>
+              </div>
+            `);
+          } else {
+            beds.push(`
+              <div class="px-2 py-1 rounded-lg border border-dashed border-emerald-500 bg-emerald-50 text-emerald-800 text-[11px] font-semibold flex items-center justify-center">
+                Bo‘sh (${i + 1})
+              </div>
+            `);
+          }
+        }
+        return `<div class="grid grid-cols-2 gap-1.5 mt-2">${beds.join('')}</div>`;
+      }
+
+      function renderStepper() {
+        const anyReturned = state.applications.some(a => a.status === 'REVISION');
+        const anyApproved = state.applications.some(a => a.status === 'APPROVED');
+        const r101 = getRoomById('R101');
+        const r101Full = r101 && r101.occupied >= r101.capacity;
+
+        const steps = [
+          { label: '1. Ariza', done: state.applications.length >= 2, screen: 'apply' },
+          { label: '2. Izohli qaytarish', done: anyReturned || anyApproved, screen: 'cabinet' },
+          { label: '3. Oxirgi o‘rin (101)', done: r101Full, screen: 'staff' },
+          { label: '4. Yangi xona taklifi', done: r101Full && state.applications.filter(a => a.status === 'APPROVED').length >= 2, screen: 'staff' }
+        ];
+
+        const html = steps.map(st => `
+          <button data-jump="${st.screen}" type="button" class="step-jump-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${
+            st.done
+              ? 'bg-emerald-100 border-emerald-300 text-emerald-900'
+              : 'bg-white border-sky-200 text-sky-900 hover:bg-sky-100'
+          }">
+            <span>${st.done ? '✓' : '•'}</span>
+            <span>${st.label}</span>
+          </button>
+        `).join('<span class="text-sky-400">→</span>');
+
+        document.getElementById('scenario-stepper').innerHTML = html;
+
+        document.querySelectorAll('.step-jump-btn').forEach(b => {
+          b.addEventListener('click', () => switchScreen(b.getAttribute('data-jump')));
+        });
+      }
+
+      function renderNav() {
+        const screens = ['home', 'apply', 'cabinet', 'staff'];
+        screens.forEach(s => {
+          const sec = document.getElementById('screen-' + s);
+          const btn = document.getElementById('nav-' + s);
+          if (s === state.activeScreen) {
+            sec.classList.remove('hidden');
+            btn.classList.add('tab-active');
+            btn.classList.remove('text-slate-700', 'hover:bg-slate-100');
+          } else {
+            sec.classList.add('hidden');
+            btn.classList.remove('tab-active');
+            btn.classList.add('text-slate-700', 'hover:bg-slate-100');
+          }
+        });
+
+        const pendingCount = state.applications.filter(a => a.status === 'PENDING').length;
+        const lockEl = document.getElementById('nav-staff-lock');
+        const badgeEl = document.getElementById('nav-staff-badge');
+        if (state.isStaffLoggedIn) {
+          lockEl.classList.add('hidden');
+          if (pendingCount > 0) {
+            badgeEl.textContent = pendingCount;
+            badgeEl.classList.remove('hidden');
+          } else {
+            badgeEl.classList.add('hidden');
+          }
+        } else {
+          lockEl.classList.remove('hidden');
+          badgeEl.classList.add('hidden');
+        }
+
+        const stats = getTotalStats();
+        document.getElementById('live-capacity-pill').textContent =
+          `Bo‘sh xonalar: ${stats.availRooms} / ${stats.totalRooms} (${stats.free} o‘rin)`;
+      }
+
+      function renderHome() {
+        const stats = getTotalStats();
+
+        document.getElementById('home-stats-card').innerHTML = `
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Yotoqxona holati</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-xs text-slate-500">Jami xonalar</div>
+              <div class="text-xl font-extrabold text-slate-900">${stats.totalRooms} ta</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-xs text-slate-500">Band xonalar</div>
+              <div class="text-xl font-extrabold text-rose-700">${stats.fullRooms} ta</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-xs text-slate-500">Bo‘sh xonalar</div>
+              <div class="text-xl font-extrabold text-[#0f4c81]">${stats.availRooms} ta</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-xs text-slate-500">Bo‘sh o‘rinlar</div>
+              <div class="text-xl font-extrabold text-emerald-700">${stats.free} ta</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCabinet() {
+        const select = document.getElementById('cabinet-student-select');
+        select.innerHTML = state.applications.map(a =>
+          `<option value="${a.id}" ${a.id === state.selectedCabinetAppId ? 'selected' : ''}>${a.fullName} (${a.id})</option>`
+        ).join('');
+
+        const app = state.applications.find(a => a.id === state.selectedCabinetAppId) || state.applications[0];
+        const container = document.getElementById('cabinet-content');
+        if (!app) {
+          container.innerHTML = '<p class="text-sm text-slate-500">Hozircha arizalar mavjud emas.</p>';
+          return;
+        }
+
+        const room = app.assignedRoomId ? getRoomById(app.assignedRoomId) : null;
+
+        let actionBlock = '';
+        if (app.status === 'REVISION') {
+          actionBlock = `
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 space-y-3">
+              <div class="text-xs font-bold text-rose-800 uppercase tracking-wider">Xodim izohi (Kamchilik sababi)</div>
+              <p class="text-sm text-rose-950 font-medium">${app.comment}</p>
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <button id="btn-fix-resubmit" type="button" class="px-4 py-2.5 rounded-xl bg-[#0f4c81] hover:bg-[#0c3d68] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                  086-hujjatni ilova qilib qayta yuborish
+                </button>
+                <span class="text-xs text-rose-700">Tuzatilgach ariza xodim navbatiga qaytadi.</span>
+              </div>
+            </div>
+          `;
+        } else if (app.status === 'APPROVED' && room) {
+          actionBlock = `
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Yotoqxona orderi tasdiqlandi</div>
+                <div class="text-lg font-extrabold text-emerald-950">
+                  1-sonli TTJ · ${room.number} (${room.floor}-qavat) · ${app.assignedBed}-o‘rin
+                </div>
+                <div class="text-xs text-emerald-800">
+                  Xona bandligi: ${room.occupied} / ${room.capacity} o‘rin (yashovchilar ma’lumoti maxfiy)
+                </div>
+              </div>
+              <button id="btn-copy-order" type="button" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs font-semibold hover:bg-emerald-100 transition">
+                Order ma’lumotini nusxalash
+              </button>
+            </div>
+          `;
+        } else {
+          actionBlock = `
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-amber-800 uppercase tracking-wider">Jarayon holati</div>
+                <p class="text-sm text-amber-950 mt-0.5">Arizangiz mas’ul xodim tomonidan ko‘rib chiqilmoqda.</p>
+              </div>
+              <button id="btn-goto-staff-from-cab" type="button" class="px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-semibold hover:bg-amber-100 transition">
+                Xodim panelida ko‘rish &rarr;
+              </button>
+            </div>
+          `;
+        }
+
+        const historyHtml = (app.history || []).map(h => `
+          <div class="flex items-start gap-3 text-xs">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-mono shrink-0">${h.time}</span>
+            <span class="text-slate-700">${h.text}</span>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <div class="text-xs text-slate-400 font-medium">${app.id} · Yangilangan: ${app.updatedAt}</div>
+                <h3 class="text-lg font-bold text-slate-900 mt-0.5">${app.fullName}</h3>
+                <div class="text-xs text-slate-600 mt-0.5">${app.faculty} · ${app.studentId}</div>
+              </div>
+              <div>${statusBadge(app.status)}</div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                <div class="text-xs text-slate-500">Biriktirilgan hujjatlar</div>
+                <div class="font-semibold text-slate-900 mt-0.5">${formatDocsLabel(app.docs)}</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                <div class="text-xs text-slate-500">So‘ralgan xona turi</div>
+                <div class="font-semibold text-slate-900 mt-0.5">${app.roomPref}</div>
+              </div>
+            </div>
+
+            ${actionBlock}
+
+            <div class="border-t border-slate-100 pt-4 space-y-2">
+              <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ariza harakati tarixi</div>
+              <div class="space-y-2">${historyHtml}</div>
+            </div>
+          </div>
+        `;
+
+        const fixBtn = document.getElementById('btn-fix-resubmit');
+        if (fixBtn) {
+          fixBtn.addEventListener('click', () => {
+            app.docs = { passport: true, medical: true, residence: true };
+            app.status = 'PENDING';
+            app.comment = '';
+            app.updatedAt = 'Hozirgina';
+            app.history.push({ time: nowTime(), text: 'Talaba 086-shakl hujjatini ilova qilib qayta yubordi' });
+            saveState();
+            renderAll();
+            showToast('Hujjat tuzatildi va qayta yuborildi!', 'success');
+          });
+        }
+
+        const copyBtn = document.getElementById('btn-copy-order');
+        if (copyBtn && room) {
+          copyBtn.addEventListener('click', () => {
+            const txt = `Order: ${app.fullName} (${app.id}) · 1-sonli TTJ · ${room.number}, ${app.assignedBed}-o‘rin`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).catch(() => {});
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = txt;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              ta.remove();
+            }
+            showToast('Order ma’lumoti nusxalandi!', 'success');
+          });
+        }
+
+        const goStaffBtn = document.getElementById('btn-goto-staff-from-cab');
+        if (goStaffBtn) {
+          goStaffBtn.addEventListener('click', () => switchScreen('staff'));
+        }
+      }
+
+      function renderStaff() {
+        const loginCard = document.getElementById('staff-login-card');
+        const workspace = document.getElementById('staff-workspace');
+
+        if (!state.isStaffLoggedIn) {
+          loginCard.classList.remove('hidden');
+          workspace.classList.add('hidden');
+          return;
+        }
+
+        loginCard.classList.add('hidden');
+        workspace.classList.remove('hidden');
+
+        const pending = state.applications.filter(a => a.status === 'PENDING').length;
+        const rev = state.applications.filter(a => a.status === 'REVISION').length;
+        const appCount = state.applications.filter(a => a.status === 'APPROVED').length;
+        const stats = getTotalStats();
+
+        document.getElementById('staff-summary-badges').innerHTML = `
+          <span class="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-semibold">Kutilmoqda: ${pending}</span>
+          <span class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 font-semibold">Qaytarilgan: ${rev}</span>
+          <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">Joylashgan: ${appCount}</span>
+        `;
+
+        // Update filter option labels with live counts
+        const statusSel = document.getElementById('staff-room-status-filter');
+        statusSel.options[0].text = `Bo‘sh xonalar (${stats.availRooms})`;
+        statusSel.options[1].text = `Band xonalar (${stats.fullRooms})`;
+        statusSel.options[2].text = `Barchasi (${stats.totalRooms})`;
+
+        const visibleRooms = state.rooms.filter(r => {
+          const matchFloor = state.floorFilter === 'ALL' || String(r.floor) === state.floorFilter;
+          const isFull = r.occupied >= r.capacity;
+          const matchStatus = state.roomStatusFilter === 'ALL'
+            || (state.roomStatusFilter === 'AVAILABLE' && !isFull)
+            || (state.roomStatusFilter === 'FULL' && isFull);
+          return matchFloor && matchStatus;
+        });
+
+        document.getElementById('staff-rooms-meta').textContent =
+          `Ko‘rsatilmoqda: ${visibleRooms.length} ta xona · Jami band: ${stats.fullRooms} ta, bo‘sh: ${stats.availRooms} ta`;
+
+        const roomsEl = document.getElementById('staff-rooms-list');
+        roomsEl.innerHTML = visibleRooms.map(r => {
+          const free = r.capacity - r.occupied;
+          const pct = Math.round((r.occupied / r.capacity) * 100);
+          const isFull = free === 0;
+          const badge = isFull
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Band (To‘lgan)</span>'
+            : free === 1
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Oxirgi 1 o‘rin!</span>'
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">${free} ta bo‘sh</span>`;
+
+          return `
+            <div class="p-3 rounded-xl border ${isFull ? 'bg-slate-50 border-slate-200 opacity-85' : 'bg-white border-slate-200'}">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div>
+                  <div class="font-bold text-sm text-slate-900">${r.number}</div>
+                  <div class="text-[11px] text-slate-500">${r.floor}-qavat · Bandlik: ${r.occupied}/${r.capacity}</div>
+                </div>
+                ${badge}
+              </div>
+              <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                <div class="h-full ${isFull ? 'bg-slate-400' : 'bg-[#0f4c81]'} transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              ${renderBedsHtml(r)}
+            </div>
+          `;
+        }).join('');
+
+        const filterVal = state.staffFilter;
+        const q = (state.staffSearch || '').toLowerCase();
+        const filtered = state.applications.filter(a => {
+          const matchStatus = filterVal === 'ALL' || a.status === filterVal;
+          const matchQ = !q || a.fullName.toLowerCase().includes(q) || a.id.toLowerCase().includes(q);
+          return matchStatus && matchQ;
+        });
+
+        const appsEl = document.getElementById('staff-apps-list');
+
+        if (filtered.length === 0) {
+          appsEl.innerHTML = '<div class="text-sm text-slate-500 py-6 text-center">Qidiruv yoki filtr bo‘yicha ariza topilmadi.</div>';
+          return;
+        }
+
+        appsEl.innerHTML = filtered.map(a => {
+          const room = a.assignedRoomId ? getRoomById(a.assignedRoomId) : null;
+          const docComplete = a.docs.passport && a.docs.medical && a.docs.residence;
+          let controls = '';
+
+          if (a.status === 'PENDING') {
+            controls = `
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button data-action="assign" data-id="${a.id}" type="button" class="staff-action-btn px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                  Tasdiqlash va xona biriktirish
+                </button>
+                <button data-action="reject" data-id="${a.id}" type="button" class="staff-action-btn px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+                  Izoh bilan qaytarish
+                </button>
+              </div>
+            `;
+          } else if (a.status === 'REVISION') {
+            controls = `
+              <div class="mt-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex flex-wrap items-center justify-between gap-2">
+                <span><strong>Qaytarilgan:</strong> ${a.comment}</span>
+                <button data-action="view-cab" data-id="${a.id}" type="button" class="staff-action-btn underline font-semibold text-rose-900">
+                  Talaba kabinetida ochish
+                </button>
+              </div>
+            `;
+          } else if (a.status === 'APPROVED' && room) {
+            controls = `
+              <div class="mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex flex-wrap items-center justify-between gap-2">
+                <span><strong>Biriktirilgan:</strong> ${room.number}, ${a.assignedBed}-o‘rin</span>
+                <button data-action="view-cab" data-id="${a.id}" type="button" class="staff-action-btn underline font-semibold text-emerald-950">
+                  Kabinetda tekshirish
+                </button>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-slate-900">${a.fullName}</span>
+                    <span class="text-xs text-slate-400 font-mono">${a.id}</span>
+                  </div>
+                  <div class="text-xs text-slate-600">${a.faculty} · ${a.studentId}</div>
+                </div>
+                ${statusBadge(a.status)}
+              </div>
+              <div class="text-xs flex flex-wrap items-center gap-2">
+                <span class="font-medium text-slate-700">Hujjat:</span>
+                <span class="${docComplete ? 'text-emerald-700 font-medium' : 'text-rose-700 font-medium'}">${formatDocsLabel(a.docs)}</span>
+              </div>
+              ${controls}
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.staff-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-action');
+            const id = btn.getAttribute('data-id');
+            if (action === 'reject') openRejectModal(id);
+            if (action === 'assign') openAssignModal(id);
+            if (action === 'view-cab') {
+              state.selectedCabinetAppId = id;
+              switchScreen('cabinet');
+            }
+          });
+        });
+      }
+
+      function updateDocProgress() {
+        const p = document.getElementById('doc-passport').checked;
+        const m = document.getElementById('doc-medical').checked;
+        const r = document.getElementById('doc-residence').checked;
+        const count = [p, m, r].filter(Boolean).length;
+        document.getElementById('doc-progress-text').textContent = count + ' / 3 ta hujjat biriktirilgan';
+        document.getElementById('doc-progress-bar').style.width = Math.round((count / 3) * 100) + '%';
+      }
+
+      function openRejectModal(appId) {
+        const app = state.applications.find(a => a.id === appId);
+        if (!app) return;
+        modalTargetAppId = appId;
+        document.getElementById('modal-reject-student').textContent =
+          app.fullName + ' (' + app.id + ') — ' + formatDocsLabel(app.docs);
+        const preset = document.getElementById('reject-preset');
+        document.getElementById('reject-reason').value = preset.value;
+        document.getElementById('modal-reject').classList.remove('hidden');
+        document.getElementById('modal-reject').classList.add('flex');
+      }
+
+      function closeRejectModal() {
+        document.getElementById('modal-reject').classList.add('hidden');
+        document.getElementById('modal-reject').classList.remove('flex');
+      }
+
+      function openAssignModal(appId) {
+        const app = state.applications.find(a => a.id === appId);
+        if (!app) return;
+        const avail = getAvailableRooms();
+        if (avail.length === 0) {
+          showToast('Barcha 187 ta xona to‘lgan! Bo‘sh o‘rin qolmadi.', 'error');
+          return;
+        }
+        avail.sort((a, b) => {
+          const aMatch = a.type === app.roomPref ? 0 : 1;
+          const bMatch = b.type === app.roomPref ? 0 : 1;
+          if (aMatch !== bMatch) return aMatch - bMatch;
+          return (a.capacity - a.occupied) - (b.capacity - b.occupied);
+        });
+
+        modalTargetAppId = appId;
+        document.getElementById('modal-assign-student').textContent =
+          app.fullName + ' (' + app.id + ') · So‘ralgan: ' + app.roomPref;
+
+        const sel = document.getElementById('assign-room-select');
+        sel.innerHTML = avail.map((r, idx) => {
+          const free = r.capacity - r.occupied;
+          const tag = idx === 0 ? ' · Tavsiya etiladi' : '';
+          return `<option value="${r.id}">${r.number} (${r.floor}-qavat, ${free} ta bo‘sh${tag})</option>`;
+        }).join('');
+
+        updateAssignHint();
+        document.getElementById('modal-assign').classList.remove('hidden');
+        document.getElementById('modal-assign').classList.add('flex');
+      }
+
+      function updateAssignHint() {
+        const sel = document.getElementById('assign-room-select');
+        const room = getRoomById(sel.value);
+        const hint = document.getElementById('assign-room-hint');
+        if (!room) return;
+        const freeAfter = room.capacity - (room.occupied + 1);
+        if (freeAfter === 0) {
+          hint.textContent = `${room.number}dagi oxirgi bo‘sh o‘rin biriktiriladi. Shundan so‘ng tizim navbatdagi arizaga boshqa bo‘sh xonani taklif qiladi.`;
+        } else {
+          hint.textContent = `${room.number}ga ${room.occupied + 1}-o‘rin biriktiriladi. Yana ${freeAfter} ta bo‘sh o‘rin qoladi.`;
+        }
+      }
+
+      function closeAssignModal() {
+        document.getElementById('modal-assign').classList.add('hidden');
+        document.getElementById('modal-assign').classList.remove('flex');
+      }
+
+      function renderAll() {
+        renderStepper();
+        renderNav();
+        renderHome();
+        renderCabinet();
+        renderStaff();
+      }
+
+      // Event Listeners
+      document.getElementById('nav-home').addEventListener('click', () => switchScreen('home'));
+      document.getElementById('nav-apply').addEventListener('click', () => switchScreen('apply'));
+      document.getElementById('nav-cabinet').addEventListener('click', () => switchScreen('cabinet'));
+      document.getElementById('nav-staff').addEventListener('click', () => switchScreen('staff'));
+
+      document.getElementById('home-cta-apply').addEventListener('click', () => switchScreen('apply'));
+      document.getElementById('home-cta-cabinet').addEventListener('click', () => switchScreen('cabinet'));
+      document.getElementById('home-cta-staff').addEventListener('click', () => switchScreen('staff'));
+
+      document.getElementById('btn-cancel-apply').addEventListener('click', () => switchScreen('home'));
+
+      document.querySelectorAll('.doc-check').forEach(chk => {
+        chk.addEventListener('change', updateDocProgress);
+      });
+
+      document.getElementById('btn-preset-incomplete').addEventListener('click', () => {
+        document.getElementById('doc-passport').checked = true;
+        document.getElementById('doc-medical').checked = false;
+        document.getElementById('doc-residence').checked = true;
+        updateDocProgress();
+      });
+
+      document.getElementById('btn-preset-complete').addEventListener('click', () => {
+        document.getElementById('doc-passport').checked = true;
+        document.getElementById('doc-medical').checked = true;
+        document.getElementById('doc-residence').checked = true;
+        updateDocProgress();
+      });
+
+      document.getElementById('btn-fill-sample').addEventListener('click', () => {
+        document.getElementById('inp-fullname').value = 'Xolmatov Sardor';
+        document.getElementById('inp-student-id').value = '+998 93 512 44 88';
+        showToast('Namuna ma’lumotlar to‘ldirildi.', 'success');
+      });
+
+      document.getElementById('apply-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('inp-fullname').value.trim();
+        const studentId = document.getElementById('inp-student-id').value.trim();
+        const faculty = document.getElementById('inp-faculty').value;
+        const roomPref = document.getElementById('inp-room-pref').value;
+        const docs = {
+          passport: document.getElementById('doc-passport').checked,
+          medical: document.getElementById('doc-medical').checked,
+          residence: document.getElementById('doc-residence').checked
+        };
+
+        const newId = 'APP-' + (100 + state.applications.length + 1);
+        state.applications.unshift({
+          id: newId,
+          fullName,
+          studentId,
+          faculty,
+          roomPref,
+          docs,
+          status: 'PENDING',
+          comment: '',
+          assignedRoomId: null,
+          assignedBed: null,
+          updatedAt: 'Hozirgina',
+          history: [{ time: nowTime(), text: 'Ariza yuborildi (' + formatDocsLabel(docs) + ')' }]
+        });
+
+        state.selectedCabinetAppId = newId;
+        saveState();
+        document.getElementById('apply-form').reset();
+        updateDocProgress();
+        switchScreen('cabinet');
+        showToast('Ariza yuborildi (' + newId + ')!', 'success');
+      });
+
+      document.getElementById('cabinet-student-select').addEventListener('change', (e) => {
+        state.selectedCabinetAppId = e.target.value;
+        saveState();
+        renderCabinet();
+      });
+
+      // Staff Login Handlers
+      document.getElementById('btn-toggle-pass').addEventListener('click', () => {
+        const passInput = document.getElementById('login-password');
+        const btn = document.getElementById('btn-toggle-pass');
+        if (passInput.type === 'password') {
+          passInput.type = 'text';
+          btn.textContent = 'Yashirish';
+        } else {
+          passInput.type = 'password';
+          btn.textContent = 'Ko‘rsatish';
+        }
+      });
+
+      document.getElementById('btn-autofill-login').addEventListener('click', () => {
+        document.getElementById('login-username').value = STAFF_CREDS.username;
+        document.getElementById('login-password').value = STAFF_CREDS.password;
+        document.getElementById('login-error-box').classList.add('hidden');
+      });
+
+      document.getElementById('staff-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('login-username').value.trim();
+        const p = document.getElementById('login-password').value;
+        const errBox = document.getElementById('login-error-box');
+
+        if (u === STAFF_CREDS.username && p === STAFF_CREDS.password) {
+          errBox.classList.add('hidden');
+          state.isStaffLoggedIn = true;
+          saveState();
+          document.getElementById('staff-login-form').reset();
+          renderAll();
+          showToast('Xush kelibsiz, Admindometry!', 'success');
+        } else {
+          errBox.classList.remove('hidden');
+          showToast('Username yoki parol noto‘g‘ri!', 'error');
+        }
+      });
+
+      document.getElementById('btn-staff-logout').addEventListener('click', () => {
+        state.isStaffLoggedIn = false;
+        saveState();
+        renderAll();
+        showToast('Tizimdan chiqildi.', 'warning');
+      });
+
+      document.getElementById('staff-filter-status').addEventListener('change', (e) => {
+        state.staffFilter = e.target.value;
+        saveState();
+        renderStaff();
+      });
+
+      document.getElementById('staff-search').addEventListener('input', (e) => {
+        state.staffSearch = e.target.value;
+        renderStaff();
+      });
+
+      document.getElementById('staff-room-status-filter').addEventListener('change', (e) => {
+        state.roomStatusFilter = e.target.value;
+        saveState();
+        renderStaff();
+      });
+
+      document.getElementById('staff-floor-filter').addEventListener('change', (e) => {
+        state.floorFilter = e.target.value;
+        saveState();
+        renderStaff();
+      });
+
+      document.getElementById('reject-preset').addEventListener('change', (e) => {
+        document.getElementById('reject-reason').value = e.target.value;
+      });
+
+      document.getElementById('modal-reject-close').addEventListener('click', closeRejectModal);
+      document.getElementById('modal-reject-cancel').addEventListener('click', closeRejectModal);
+
+      document.getElementById('modal-reject-confirm').addEventListener('click', () => {
+        const app = state.applications.find(a => a.id === modalTargetAppId);
+        const reason = document.getElementById('reject-reason').value.trim();
+        if (!app || !reason) {
+          showToast('Iltimos, qaytarish sababini kiriting.', 'warning');
+          return;
+        }
+        app.status = 'REVISION';
+        app.comment = reason;
+        app.updatedAt = 'Hozirgina';
+        app.history.push({ time: nowTime(), text: 'Xodim izoh bilan qaytardi: ' + reason });
+        saveState();
+        closeRejectModal();
+        renderAll();
+        showToast('Ariza izoh bilan qaytarildi.', 'warning');
+      });
+
+      document.getElementById('assign-room-select').addEventListener('change', updateAssignHint);
+      document.getElementById('modal-assign-close').addEventListener('click', closeAssignModal);
+      document.getElementById('modal-assign-cancel').addEventListener('click', closeAssignModal);
+
+      document.getElementById('modal-assign-confirm').addEventListener('click', () => {
+        const app = state.applications.find(a => a.id === modalTargetAppId);
+        const roomId = document.getElementById('assign-room-select').value;
+        const room = getRoomById(roomId);
+        if (!app || !room || room.occupied >= room.capacity) {
+          showToast('Tanlangan xonada bo‘sh o‘rin yo‘q.', 'error');
+          return;
+        }
+        room.occupied += 1;
+        app.status = 'APPROVED';
+        app.assignedRoomId = room.id;
+        app.assignedBed = room.occupied;
+        app.comment = '';
+        app.updatedAt = 'Hozirgina';
+        app.history.push({ time: nowTime(), text: `${room.number}, ${app.assignedBed}-o‘ringa biriktirildi` });
+        saveState();
+        closeAssignModal();
+        renderAll();
+        showToast(`${app.fullName}ga ${room.number} (${app.assignedBed}-o‘rin) biriktirildi!`, 'success');
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        showToast('Demo boshlang‘ich holatga qaytarildi.', 'success');
+      });
+
+      // Init
+      updateDocProgress();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
