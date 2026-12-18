@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklash
+        uses: actions/checkout@v4
+
+      - name: Node.js o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Prototip faylini tekshirish
+        run: test -f prototype/index.html && echo "Prototip mavjud [OK]"
+
+      - name: T01 va T02 testlarini ishga tushirish
+        run: node tests/placement.test.mjs
